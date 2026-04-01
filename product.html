@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Mord Watch Shop – Buy premium smartwatches online. WhatsApp ordering, instant stock updates."/>
+<title>Shop – Mord Watch</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1352C8;--blue-light:#3B72E8;
+  --dark:#09090F;--dark2:#11131C;--dark3:#1A1D2B;
+  --text:#0A0B12;--text-inv:#F2F4FC;
+  --muted:#7A839E;--muted-light:#B0B8CE;
+  --bg:#FFFFFF;--bg-soft:#F4F6FB;--bg-softer:#ECEEF6;
+  --border:#DDE0EC;--border-dark:rgba(255,255,255,0.08);
+  --green:#25D366;--red:#ef4444;
+  --radius:14px;--radius-lg:22px;
+  --shadow-sm:0 2px 14px rgba(0,0,0,0.06);
+  --shadow-md:0 8px 32px rgba(0,0,0,0.10);
+  --shadow-lg:0 24px 64px rgba(0,0,0,0.14);
+  --shadow-blue:0 8px 32px rgba(19,82,200,0.28);
+  --t:.26s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
+img{max-width:100%;display:block;}a{text-decoration:none;color:inherit;}button{cursor:pointer;font-family:inherit;border:none;outline:none;}ul{list-style:none;}input,textarea,select{font-family:inherit;outline:none;}
+.container{max-width:1200px;margin:0 auto;padding:0 60px;}
+
+/* NAVBAR */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:16px 60px;background:rgba(255,255,255,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-mark{width:32px;height:32px;background:var(--dark);border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.nav-logo-mark svg{width:18px;height:18px;fill:#fff;}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--dark);}
+.nav-logo-text span{color:var(--blue);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.back-btn{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:500;color:var(--muted);transition:color .2s;}
+.back-btn:hover{color:var(--dark);}
+.back-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.cart-trigger{position:relative;display:flex;align-items:center;gap:7px;background:var(--dark);color:#fff;padding:9px 18px;border-radius:50px;font-size:.82rem;font-weight:600;cursor:pointer;transition:var(--t);}
+.cart-trigger:hover{background:var(--blue);}
+.cart-trigger svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8;}
+.cart-count{background:#ef4444;color:#fff;font-size:.6rem;font-weight:700;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+/* PAGE HERO */
+.shop-hero{padding:120px 0 60px;background:var(--bg-soft);border-bottom:1px solid var(--border);}
+.shop-hero-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;}
+.shop-hero-txt .section-tag{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.shop-hero-txt .section-tag::before{content:'';width:20px;height:2px;background:var(--blue);border-radius:2px;}
+.shop-hero-txt h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--dark);line-height:1.12;}
+.shop-hero-txt h1 em{font-style:italic;color:var(--blue);}
+.shop-hero-txt p{font-size:.9rem;color:var(--muted);margin-top:12px;max-width:460px;}
+.sheet-status{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);background:#fff;border:1px solid var(--border);padding:8px 14px;border-radius:50px;}
+.sheet-status .dot{width:7px;height:7px;border-radius:50%;background:#10b981;flex-shrink:0;animation:pulse2 2s ease-in-out infinite;}
+@keyframes pulse2{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+/* FILTERS BAR */
+.filters-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0;flex-wrap:wrap;}
+.filter-tabs{display:flex;gap:5px;background:var(--bg-soft);border-radius:50px;padding:5px;}
+.ftab{padding:8px 20px;border-radius:50px;font-size:.8rem;font-weight:600;color:var(--muted);background:none;cursor:pointer;transition:var(--t);}
+.ftab.active{background:#fff;color:var(--dark);box-shadow:var(--shadow-sm);}
+.filter-right{display:flex;align-items:center;gap:12px;}
+.sort-sel{border:1.5px solid var(--border);border-radius:50px;padding:8px 16px;font-size:.8rem;color:var(--dark);background:#fff;cursor:pointer;transition:border-color .2s;appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%237A839E' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
+.sort-sel:focus{border-color:var(--blue);}
+.results-count{font-size:.82rem;color:var(--muted);}
+
+/* PRODUCTS GRID */
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:60px;}
+.prod-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:var(--t);position:relative;display:flex;flex-direction:column;}
+.prod-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.prod-img-wrap{background:var(--bg-soft);padding:32px;display:flex;align-items:center;justify-content:center;position:relative;min-height:220px;}
+.prod-img-wrap img{width:160px;height:160px;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.12));transition:transform .4s;}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.06) rotate(-2deg);}
+.prod-badge{position:absolute;top:14px;left:14px;font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:50px;letter-spacing:.06em;}
+.b-new{background:#10b981;color:#fff;}.b-hot{background:var(--blue);color:#fff;}.b-sale{background:#ef4444;color:#fff;}.b-out{background:#94a3b8;color:#fff;}
+.prod-stock{position:absolute;top:14px;right:14px;font-size:.65rem;font-weight:600;padding:3px 10px;border-radius:50px;}
+.in-stock{background:rgba(16,185,129,0.1);color:#10b981;}
+.low-stock{background:rgba(245,158,11,0.1);color:#d97706;}
+.out-stock{background:rgba(148,163,184,0.1);color:#94a3b8;}
+.prod-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--dark);}
+.prod-spec{font-size:.76rem;color:var(--muted);line-height:1.5;}
+.prod-rating{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted);}
+.prod-rating .s{color:#f59e0b;}
+.prod-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid var(--bg-soft);}
+.prod-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--dark);}
+.prod-price .old{font-size:.78rem;font-family:'DM Sans',sans-serif;font-weight:400;color:var(--muted);text-decoration:line-through;margin-left:6px;}
+.prod-actions{display:flex;gap:8px;}
+.btn-add-cart{width:38px;height:38px;border-radius:50%;background:var(--dark);display:flex;align-items:center;justify-content:center;transition:var(--t);border:none;}
+.btn-add-cart:hover{background:var(--blue);transform:scale(1.1);}
+.btn-add-cart svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;}
+.btn-buy-now{flex:1;background:var(--blue);color:#fff;border-radius:50px;font-size:.78rem;font-weight:700;padding:0 14px;height:38px;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.btn-buy-now:hover{background:var(--blue-light);}
+.btn-wa-order{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--green);color:#fff;border-radius:50px;font-size:.78rem;font-weight:700;padding:10px;margin-top:8px;transition:var(--t);}
+.btn-wa-order:hover{background:#1ebe5a;}
+.btn-wa-order svg{width:14px;height:14px;fill:#fff;}
+
+/* LOADING STATE */
+.loading-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.skel-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+.skel{background:linear-gradient(90deg,var(--bg-soft) 25%,var(--bg-softer) 50%,var(--bg-soft) 75%);background-size:400% 100%;animation:shimmer 1.5s infinite;}
+@keyframes shimmer{0%{background-position:100% 0;}100%{background-position:-100% 0;}}
+.skel-img{height:220px;}
+.skel-body{padding:20px;display:flex;flex-direction:column;gap:10px;}
+.skel-line{height:12px;border-radius:6px;}
+.skel-line.w60{width:60%;}
+.skel-line.w80{width:80%;}
+.skel-line.w40{width:40%;}
+
+/* PRODUCT MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:600;background:rgba(9,9,15,0.65);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:#fff;border-radius:var(--radius-lg);max-width:820px;width:100%;max-height:90vh;overflow-y:auto;transform:translateY(20px) scale(0.97);transition:transform .3s;display:grid;grid-template-columns:1fr 1fr;}
+.modal-overlay.open .modal{transform:none;}
+.modal-img-col{background:var(--bg-soft);display:flex;align-items:center;justify-content:center;padding:50px 30px;border-radius:var(--radius-lg) 0 0 var(--radius-lg);position:relative;}
+.modal-img-col img{width:260px;height:260px;object-fit:contain;filter:drop-shadow(0 16px 40px rgba(0,0,0,0.14));animation:float2 4s ease-in-out infinite;}
+@keyframes float2{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.modal-badge-wrap{position:absolute;top:16px;left:16px;}
+.modal-body{padding:40px 36px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;}
+.modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;border:none;}
+.modal-close:hover{background:rgba(0,0,0,0.2);}
+.modal-close svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;}
+.modal-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--dark);line-height:1.15;}
+.modal-spec{font-size:.82rem;color:var(--muted);line-height:1.65;}
+.modal-rating{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);}
+.modal-rating .ms{color:#f59e0b;font-size:.9rem;}
+.modal-price{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:var(--dark);display:flex;align-items:baseline;gap:10px;}
+.modal-price .old{font-size:.95rem;font-family:'DM Sans',sans-serif;font-weight:400;color:var(--muted);text-decoration:line-through;}
+.modal-features{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);padding-top:16px;}
+.mf-item{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--dark);}
+.mf-item svg{width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.modal-qty{display:flex;align-items:center;gap:14px;}
+.modal-qty label{font-size:.84rem;font-weight:600;color:var(--dark);}
+.qty-ctrl{display:flex;align-items:center;gap:0;border:1.5px solid var(--border);border-radius:50px;overflow:hidden;}
+.qty-btn{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:600;color:var(--dark);background:#fff;transition:background .2s;cursor:pointer;border:none;}
+.qty-btn:hover{background:var(--bg-soft);}
+.qty-val{width:42px;text-align:center;font-size:.88rem;font-weight:600;color:var(--dark);border:none;background:#fff;}
+.modal-btns{display:flex;flex-direction:column;gap:8px;margin-top:6px;}
+.modal-btn-add{width:100%;padding:13px;background:var(--dark);color:#fff;border-radius:50px;font-size:.88rem;font-weight:700;border:none;cursor:pointer;transition:var(--t);}
+.modal-btn-add:hover{background:var(--blue);}
+.modal-btn-wa{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border-radius:50px;font-size:.88rem;font-weight:700;padding:13px;cursor:pointer;transition:var(--t);border:none;}
+.modal-btn-wa:hover{background:#1ebe5a;}
+.modal-btn-wa svg{width:16px;height:16px;fill:#fff;}
+
+/* CART SIDEBAR */
+.cart-overlay{position:fixed;inset:0;z-index:700;background:rgba(9,9,15,0.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s;}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-sidebar{position:fixed;top:0;right:0;bottom:0;z-index:710;width:400px;background:#fff;box-shadow:-20px 0 60px rgba(0,0,0,0.14);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);}
+.cart-sidebar.open{transform:none;}
+.cart-hdr{padding:22px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cart-hdr h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--dark);}
+.cart-hdr-right{display:flex;align-items:center;gap:10px;}
+.cart-close{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--t);background:#fff;}
+.cart-close:hover{border-color:var(--dark);background:var(--dark);}
+.cart-close:hover svg{stroke:#fff;}
+.cart-close svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;}
+.cart-body{flex:1;overflow-y:auto;padding:16px 24px;display:flex;flex-direction:column;gap:14px;}
+.cart-body::-webkit-scrollbar{width:3px;}
+.cart-body::-webkit-scrollbar-thumb{background:var(--border);}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px;text-align:center;}
+.cart-empty svg{width:60px;height:60px;stroke:var(--border);fill:none;stroke-width:1.2;}
+.cart-empty p{font-size:.88rem;color:var(--muted);}
+.cart-item{display:flex;align-items:center;gap:14px;padding:14px;background:var(--bg-soft);border-radius:var(--radius);border:1px solid var(--border);}
+.ci-img{width:60px;height:60px;flex-shrink:0;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.ci-img img{width:50px;height:50px;object-fit:contain;}
+.ci-info{flex:1;}
+.ci-name{font-weight:600;font-size:.85rem;color:var(--dark);margin-bottom:2px;}
+.ci-price{font-size:.8rem;color:var(--blue);font-weight:700;}
+.ci-qty{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.ci-qbtn{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;background:#fff;transition:var(--t);}
+.ci-qbtn:hover{border-color:var(--blue);color:var(--blue);}
+.ci-qval{font-size:.82rem;font-weight:600;color:var(--dark);min-width:20px;text-align:center;}
+.ci-del{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:none;border:none;transition:var(--t);}
+.ci-del:hover svg{stroke:#ef4444;}
+.ci-del svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;}
+.cart-foot{padding:22px 24px;border-top:1px solid var(--border);}
+.cart-summary{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.cs-row{display:flex;justify-content:space-between;font-size:.84rem;}
+.cs-row span:first-child{color:var(--muted);}
+.cs-row span:last-child{font-weight:600;color:var(--dark);}
+.cs-total{font-size:1rem;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;}
+.cs-total span:last-child{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--blue);}
+.cart-checkout-btns{display:flex;flex-direction:column;gap:8px;}
+.btn-checkout{width:100%;padding:14px;background:var(--dark);color:#fff;border-radius:50px;font-size:.88rem;font-weight:700;border:none;cursor:pointer;transition:var(--t);}
+.btn-checkout:hover{background:var(--blue);}
+.btn-checkout-wa{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border-radius:50px;font-size:.88rem;font-weight:700;padding:14px;cursor:pointer;transition:var(--t);border:none;}
+.btn-checkout-wa:hover{background:#1ebe5a;}
+.btn-checkout-wa svg{width:16px;height:16px;fill:#fff;}
+
+/* GOOGLE SHEETS CONFIG BANNER */
+.gs-banner{background:linear-gradient(135deg,rgba(19,82,200,0.06),rgba(19,82,200,0.02));border:1px solid rgba(19,82,200,0.15);border-radius:var(--radius);padding:18px 22px;margin-bottom:28px;display:flex;align-items:flex-start;gap:14px;}
+.gs-banner svg{width:20px;height:20px;fill:var(--blue);flex-shrink:0;margin-top:2px;}
+.gs-banner-txt h4{font-size:.88rem;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.gs-banner-txt p{font-size:.78rem;color:var(--muted);line-height:1.6;}
+.gs-banner-txt code{background:var(--bg-softer);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:.75rem;color:var(--blue);}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);z-index:900;background:var(--dark);color:#fff;padding:12px 24px;border-radius:50px;font-size:.84rem;font-weight:500;opacity:0;transition:opacity .3s,transform .3s;white-space:nowrap;display:flex;align-items:center;gap:8px;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:28px;right:26px;z-index:400;width:52px;height:52px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.4);transition:var(--t);animation:bounce 3s ease-in-out infinite;}
+.wa-float:hover{transform:scale(1.12);animation:none;}
+.wa-float svg{width:24px;height:24px;fill:#fff;}
+
+/* FOOTER */
+.shop-footer{background:var(--dark2);padding:40px 0;border-top:1px solid var(--border-dark);margin-top:80px;}
+.sf-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.sf-logo{display:flex;align-items:center;gap:8px;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:#fff;}
+.sf-links{display:flex;gap:22px;flex-wrap:wrap;}
+.sf-links a{font-size:.8rem;color:rgba(255,255,255,0.38);transition:color .2s;}
+.sf-links a:hover{color:#fff;}
+.sf-copy{font-size:.76rem;color:rgba(255,255,255,0.25);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.container{padding:0 36px;}#navbar{padding:14px 36px;}.products-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.container{padding:0 20px;}#navbar{padding:14px 20px;}.products-grid{grid-template-columns:1fr 1fr;}.modal{grid-template-columns:1fr;}.modal-img-col{border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:36px;}.modal-img-col img{width:180px;height:180px;}.modal-body{padding:26px;}.cart-sidebar{width:100%;}.filters-bar{flex-direction:column;align-items:flex-start;}}
+@media(max-width:520px){.products-grid{grid-template-columns:1fr;}.loading-grid{grid-template-columns:1fr;}.shop-hero-inner{flex-direction:column;}.filter-tabs{flex-wrap:wrap;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="xtra-watch-v2.html" class="nav-logo">
+    <div class="nav-logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 5.5 6 12s2.5 10 6 10 6-3.5 6-10S15.5 2 12 2zm0 16a6 6 0 110-12 6 6 0 010 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+    <div class="nav-logo-text">Mord <span>Watch</span></div>
+  </a>
+  <div class="nav-right">
+    <a href="xtra-watch-v2.html" class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Back to Home</a>
+    <button class="cart-trigger" onclick="openCart()">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- SHOP HERO -->
+<div class="shop-hero">
+  <div class="container">
+    <div class="shop-hero-inner">
+      <div class="shop-hero-txt">
+        <p class="section-tag">Our Store</p>
+        <h1>Browse &amp; Buy <em>Premium Watches</em></h1>
+        <p>All models in stock, real-time updates synced from our Google Sheet inventory. Order instantly via WhatsApp or add to cart.</p>
+      </div>
+      <div class="sheet-status" id="sheetStatus">
+        <span class="dot"></span> <span id="sheetStatusTxt">Loading inventory…</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN SHOP -->
+<div class="container" style="padding-top:40px;padding-bottom:20px;">
+
+
+  <!-- FILTERS -->
+  <div class="filters-bar">
+    <div class="filter-tabs" id="filterTabs">
+      <button class="ftab active" onclick="filterProds(this,'all')">All Watches</button>
+      <button class="ftab" onclick="filterProds(this,'pro')">Pro Series</button>
+      <button class="ftab" onclick="filterProds(this,'classic')">Classic</button>
+      <button class="ftab" onclick="filterProds(this,'sport')">Sport</button>
+    </div>
+    <div class="filter-right">
+      <select class="sort-sel" id="sortSel" onchange="sortProds()">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="new">Newest First</option>
+      </select>
+      <span class="results-count" id="resultsCount">Loading…</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div id="productsGrid" class="products-grid">
+    <!-- Skeleton loaders -->
+    <div class="skel-card"><div class="skel skel-img"></div><div class="skel-body"><div class="skel skel-line w80"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div></div>
+    <div class="skel-card"><div class="skel skel-img"></div><div class="skel-body"><div class="skel skel-line w80"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div></div>
+    <div class="skel-card"><div class="skel skel-img"></div><div class="skel-body"><div class="skel skel-line w80"></div><div class="skel skel-line w60"></div><div class="skel skel-line w40"></div></div></div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-img-col">
+      <button class="modal-close" onclick="closeModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="modal-badge-wrap" id="modalBadge"></div>
+      <img id="modalImg" src="" alt=""/>
+    </div>
+    <div class="modal-body">
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-rating" id="modalRating"></div>
+      <div class="modal-spec" id="modalSpec"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-features" id="modalFeatures"></div>
+      <div class="modal-qty">
+        <label>Quantity:</label>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <input class="qty-val" id="modalQty" type="number" value="1" min="1" max="99" readonly/>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button class="modal-btn-add" id="modalAddBtn" onclick="addToCartFromModal()">Add to Cart</button>
+        <button class="modal-btn-wa" id="modalWaBtn" onclick="orderViaWA()">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-hdr">
+    <h3>Your Cart</h3>
+    <div class="cart-hdr-right">
+      <button class="cart-close" onclick="closeCart()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p>Your cart is empty.<br/>Browse our collection above.</p>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none;">
+    <div class="cart-summary">
+      <div class="cs-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <div class="cs-row"><span>Shipping</span><span style="color:#10b981;font-weight:600;">Free</span></div>
+      <div class="cs-row cs-total"><span>Total</span><span id="cartTotal">$0</span></div>
+    </div>
+    <div class="cart-checkout-btns">
+      <button class="btn-checkout" onclick="checkoutWA()">
+        Proceed to Checkout
+      </button>
+      <button class="btn-checkout-wa" onclick="checkoutWA()">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span id="toastMsg"></span></div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/2348000000000?text=Hello%21%20I%27m%20on%20the%20Mord%20Watch%20shop%20page%20and%20need%20help." target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- FOOTER -->
+<footer class="shop-footer">
+  <div class="container">
+    <div class="sf-inner">
+      <div class="sf-logo">
+        <div style="width:26px;height:26px;background:var(--blue);border-radius:6px;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#fff;"><path d="M12 2C8.5 2 6 5.5 6 12s2.5 10 6 10 6-3.5 6-10S15.5 2 12 2z"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></div>
+        Mord Watch
+      </div>
+      <div class="sf-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="https://wa.me/2348000000000" target="_blank">WhatsApp</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Returns</a>
+      </div>
+      <div class="sf-copy">© 2026 Mord Watch. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════
+   GOOGLE SHEETS CONFIGURATION
+   ══════════════════════════
+   To connect your Google Sheet:
+   1. Create a Google Sheet with columns:
+      Name | Category | Price | OldPrice | Badge | Description | Specs | Rating | Reviews | ImageURL | InStock | StockLevel
+   2. Share the sheet as "Anyone with link can view"
+   3. Enable Google Sheets API in Google Cloud Console
+   4. Get your API Key
+   5. Replace SHEET_ID and API_KEY below
+   ══════════════════════════ */
+const SHEET_ID = 'YOUR_GOOGLE_SHEET_ID_HERE';
+const API_KEY  = 'YOUR_GOOGLE_API_KEY_HERE';
+const SHEET_RANGE = 'Sheet1!A2:L100';
+const WA_NUMBER = '2348000000000';
+const WA_BASE   = `https://wa.me/${WA_NUMBER}`;
+
+/* ─ FALLBACK PRODUCTS (shown when Sheet not configured) */
+const fallbackProducts = [
+  {id:1,name:'Mord Pro Max',category:'pro',price:249,oldPrice:299,badge:'New',badgeClass:'b-new',description:'Our most powerful smartwatch yet. Titanium casing, ECG monitoring, and a brilliant always-on AMOLED display.',specs:'AMOLED · GPS · 5-Day Battery · ECG · SpO2 · Titanium Case',rating:4.9,reviews:218,image:'watch.jpg',inStock:true,stockLevel:'in-stock',features:['Titanium aerospace-grade casing','Sapphire crystal display','ECG & SpO2 monitoring','5-day battery life','50m waterproof (IP68)','GPS + GLONASS tracking']},
+  {id:2,name:'Mord Classic',category:'classic',price:199,oldPrice:249,badge:'Popular',badgeClass:'b-hot',description:'The perfect blend of elegance and technology. Full health suite in a refined, everyday design.',specs:'Retina Display · Health Suite · 4-Day Battery · Android & iOS',rating:4.8,reviews:341,image:'watch_2.jpg',inStock:true,stockLevel:'in-stock',features:['Retina AMOLED display','24/7 health monitoring','Sleep tracking & analysis','4-day battery life','Customisable watch faces','NFC payments']},
+  {id:3,name:'Mord Sport',category:'sport',price:149,oldPrice:199,badge:'Sale',badgeClass:'b-sale',description:'Built for the athlete. Rugged, waterproof, and packed with fitness tracking features.',specs:'Sport Mode · 50m Waterproof · GPS Track · Dual Band GPS',rating:4.7,reviews:189,image:'watch_3.jpg',inStock:true,stockLevel:'low-stock',features:['Military-grade durability','Dual-band GPS tracking','100+ sport modes','50m waterproof depth','Heart rate variability','Live coaching metrics']},
+  {id:4,name:'Mord Slim Sport',category:'sport',price:129,oldPrice:null,badge:'',badgeClass:'',description:'Ultra-thin profile meets serious performance. The lightest watch in our Sport collection.',specs:'Ultra-thin · HR Monitor · 3-Day Battery · Bluetooth 5.3',rating:4.6,reviews:97,image:'watch_4.jpg',inStock:true,stockLevel:'in-stock',features:['Ultra-thin 8.5mm profile','Continuous HR monitoring','3-day battery life','Bluetooth 5.3','Sleep quality scoring','Stress tracking']},
+  {id:5,name:'Mord Pro Elite',category:'pro',price:349,oldPrice:null,badge:'New',badgeClass:'b-new',description:'The pinnacle of Mord craftsmanship. Our most premium offering with every feature imaginable.',specs:'Titanium · ECG · Always-On AMOLED · eSIM · 7-Day Battery',rating:5.0,reviews:56,image:'watch.jpg',inStock:true,stockLevel:'low-stock',features:['Pure titanium Grade 2 case','7-day extended battery','eSIM calling capability','Advanced ECG & EEG','Body temperature sensor','Premium woven strap']},
+  {id:6,name:'Mord Classic Lite',category:'classic',price:109,oldPrice:139,badge:'',badgeClass:'',description:'All the elegance of our Classic line at an entry-level price. The perfect first smartwatch.',specs:'Lightweight · Sleep Tracking · 4-Day Battery · IP67',rating:4.5,reviews:143,image:'watch_3.jpg',inStock:false,stockLevel:'out-stock',features:['Featherlight aluminium case','Precision sleep tracking','4-day battery life','IP67 water resistance','100+ watch faces','Step & calorie tracking']},
+];
+
+let allProducts = [];
+let filteredProducts = [];
+let cart = [];
+let currentProduct = null;
+let currentCat = 'all';
+
+/* ─ LOAD PRODUCTS */
+async function loadProducts() {
+  const isConfigured = SHEET_ID !== 'YOUR_GOOGLE_SHEET_ID_HERE' && API_KEY !== 'YOUR_GOOGLE_API_KEY_HERE';
+  if (!isConfigured) {
+    document.getElementById('sheetStatusTxt').textContent = 'Demo mode ';
+    document.querySelector('.sheet-status .dot').style.background = '#f59e0b';
+    allProducts = fallbackProducts;
+    renderProducts(allProducts);
+    return;
+  }
+  try {
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${SHEET_RANGE}?key=${API_KEY}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.values && data.values.length) {
+      allProducts = data.values.map((r, i) => ({
+        id: i+1,
+        name: r[0]||'', category: (r[1]||'').toLowerCase(),
+        price: parseFloat(r[2])||0, oldPrice: r[3]?parseFloat(r[3]):null,
+        badge: r[4]||'', badgeClass: getBadgeClass(r[4]||''),
+        description: r[5]||'', specs: r[6]||'',
+        rating: parseFloat(r[7])||4.5, reviews: parseInt(r[8])||0,
+        image: r[9]||'watch.jpg',
+        inStock: (r[10]||'').toLowerCase()==='true'||r[10]==='1',
+        stockLevel: r[11]||'in-stock',
+        features: []
+      }));
+      document.getElementById('sheetStatusTxt').textContent = `Live inventory · ${allProducts.length} products loaded`;
+    } else {
+      throw new Error('No data');
+    }
+  } catch(e) {
+    document.getElementById('sheetStatusTxt').textContent = 'Sheet error – showing demo products';
+    document.querySelector('.sheet-status .dot').style.background = '#f59e0b';
+    allProducts = fallbackProducts;
+  }
+  renderProducts(allProducts);
+}
+
+function getBadgeClass(b) {
+  const m = {new:'b-new',sale:'b-sale',popular:'b-hot',hot:'b-hot'};
+  return m[b.toLowerCase()] || 'b-hot';
+}
+
+/* ─ RENDER PRODUCTS */
+function renderProducts(prods) {
+  const grid = document.getElementById('productsGrid');
+  document.getElementById('resultsCount').textContent = `${prods.length} product${prods.length!==1?'s':''}`;
+  if (!prods.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted);">No products found in this category.</div>`;
+    return;
+  }
+  grid.innerHTML = prods.map(p => `
+    <div class="prod-card" style="animation:fadeUp .5s both;" onclick="openModal(${p.id})">
+      <div class="prod-img-wrap">
+        ${p.badge ? `<span class="prod-badge ${p.badgeClass}">${p.badge}</span>` : ''}
+        <span class="prod-stock ${p.stockLevel}">${p.stockLevel==='in-stock'?'In Stock':p.stockLevel==='low-stock'?'Low Stock':'Out of Stock'}</span>
+        <img src="${p.image}" alt="${p.name}" onerror="this.src='watch.jpg'"/>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-spec">${p.specs}</div>
+        <div class="prod-rating"><span class="s">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span> ${p.rating} (${p.reviews})</div>
+        <div class="prod-price-row">
+          <div class="prod-price">$${p.price}${p.oldPrice?`<span class="old">$${p.oldPrice}</span>`:''}</div>
+          <div class="prod-actions" onclick="event.stopPropagation()">
+            ${p.inStock ? `
+              <button class="btn-add-cart" onclick="addToCart(${p.id},event)" title="Add to cart"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+              <button class="btn-buy-now" onclick="quickOrderWA(${p.id},event)">Buy Now</button>
+            ` : `<span style="font-size:.76rem;color:var(--muted);font-weight:500;">Out of Stock</span>`}
+          </div>
+        </div>
+        ${p.inStock ? `<button class="btn-wa-order" onclick="quickOrderWA(${p.id},event)">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order via WhatsApp
+        </button>` : ''}
+      </div>
+    </div>
+  `).join('');
+  filteredProducts = prods;
+}
+
+/* ─ FILTER & SORT */
+function filterProds(btn, cat) {
+  currentCat = cat;
+  document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFiltersAndSort();
+}
+function sortProds() { applyFiltersAndSort(); }
+function applyFiltersAndSort() {
+  let prods = cat => cat === 'all' ? [...allProducts] : allProducts.filter(p => p.category === cat);
+  let result = prods(currentCat);
+  const sort = document.getElementById('sortSel').value;
+  if (sort === 'price-asc') result.sort((a,b)=>a.price-b.price);
+  else if (sort === 'price-desc') result.sort((a,b)=>b.price-a.price);
+  else if (sort === 'rating') result.sort((a,b)=>b.rating-a.rating);
+  else if (sort === 'new') result.sort((a,b)=>b.id-a.id);
+  renderProducts(result);
+}
+
+/* ─ MODAL */
+function openModal(id) {
+  const p = allProducts.find(x => x.id === id);
+  if (!p) return;
+  currentProduct = p;
+  document.getElementById('modalImg').src = p.image;
+  document.getElementById('modalImg').onerror = function(){ this.src='watch.jpg'; };
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalRating').innerHTML = `<span class="ms">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span> ${p.rating} · ${p.reviews} reviews`;
+  document.getElementById('modalSpec').textContent = p.specs;
+  document.getElementById('modalPrice').innerHTML = `$${p.price}${p.oldPrice?`<span class="old">$${p.oldPrice}</span>`:''}`;
+  document.getElementById('modalBadge').innerHTML = p.badge ? `<span class="prod-badge ${p.badgeClass}">${p.badge}</span>` : '';
+  document.getElementById('modalFeatures').innerHTML = p.features.length ? p.features.map(f=>`<div class="mf-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${f}</div>`).join('') : `<p style="font-size:.82rem;color:var(--muted);">${p.description}</p>`;
+  document.getElementById('modalQty').value = 1;
+  const canBuy = p.inStock;
+  document.getElementById('modalAddBtn').disabled = !canBuy;
+  document.getElementById('modalAddBtn').style.opacity = canBuy ? '1' : '0.5';
+  document.getElementById('modalWaBtn').disabled = !canBuy;
+  document.getElementById('modalWaBtn').style.opacity = canBuy ? '1' : '0.5';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function changeQty(d) {
+  const inp = document.getElementById('modalQty');
+  const v = Math.max(1, Math.min(99, parseInt(inp.value) + d));
+  inp.value = v;
+}
+
+/* ─ CART */
+function addToCart(id, e) {
+  if (e) e.stopPropagation();
+  const p = allProducts.find(x => x.id === id);
+  if (!p || !p.inStock) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...p, qty: 1});
+  updateCartUI();
+  showToast(`${p.name} added to cart`);
+}
+function addToCartFromModal() {
+  if (!currentProduct || !currentProduct.inStock) return;
+  const qty = parseInt(document.getElementById('modalQty').value);
+  const existing = cart.find(c => c.id === currentProduct.id);
+  if (existing) existing.qty += qty;
+  else cart.push({...currentProduct, qty});
+  updateCartUI();
+  closeModal();
+  showToast(`${currentProduct.name} × ${qty} added to cart`);
+}
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+function changeCartQty(id, d) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + d);
+  updateCartUI();
+}
+function updateCartUI() {
+  const total = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cartCount').textContent = total;
+  const body = document.getElementById('cartBody');
+  const empty = document.getElementById('cartEmpty');
+  const foot = document.getElementById('cartFoot');
+  if (!cart.length) {
+    empty.style.display = 'flex';
+    body.querySelectorAll('.cart-item').forEach(el => el.remove());
+    foot.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  foot.style.display = 'block';
+  body.querySelectorAll('.cart-item').forEach(el => el.remove());
+  cart.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="ci-img"><img src="${item.image}" alt="${item.name}" onerror="this.src='watch.jpg'"/></div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">$${item.price}</div>
+        <div class="ci-qty">
+          <button class="ci-qbtn" onclick="changeCartQty(${item.id},-1)">−</button>
+          <span class="ci-qval">${item.qty}</span>
+          <button class="ci-qbtn" onclick="changeCartQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="ci-del" onclick="removeFromCart(${item.id})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></button>
+    `;
+    body.insertBefore(div, empty);
+  });
+  const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById('cartSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+  document.getElementById('cartTotal').textContent = `$${subtotal.toFixed(2)}`;
+}
+function openCart() { document.getElementById('cartSidebar').classList.add('open');document.getElementById('cartOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeCart() { document.getElementById('cartSidebar').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open');document.body.style.overflow='';}
+
+/* ─ WHATSAPP ORDER */
+function quickOrderWA(id, e) {
+  if (e) e.stopPropagation();
+  const p = allProducts.find(x => x.id === id);
+  if (!p) return;
+  const msg = `🛒 *ORDER ENQUIRY – Mord Watch*\n\n⌚ Product: ${p.name}\n💰 Price: $${p.price}\n\nHello! I'd like to purchase this watch. Please confirm availability and provide payment details. Thank you!`;
+  window.open(`${WA_BASE}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function orderViaWA() {
+  if (!currentProduct) return;
+  const qty = document.getElementById('modalQty').value;
+  const msg = `🛒 *ORDER – Mord Watch*\n\n⌚ Product: ${currentProduct.name}\n💰 Price: $${currentProduct.price}\n🔢 Quantity: ${qty}\n\nHello! I'd like to purchase this. Please confirm and share payment details. Thank you!`;
+  window.open(`${WA_BASE}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function checkoutWA() {
+  if (!cart.length) return;
+  const lines = cart.map(c => `• ${c.name} × ${c.qty} = $${(c.price*c.qty).toFixed(2)}`).join('\n');
+  const total = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  const msg = `🛒 *CART ORDER – Mord Watch*\n\n${lines}\n\n💰 Total: $${total.toFixed(2)}\n(Free Shipping)\n\nHello! I'd like to complete this order. Please confirm stock and share payment details. Thank you!`;
+  window.open(`${WA_BASE}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+/* ─ TOAST */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ─ INIT */
+loadProducts();
+</script>
+</body>
+</html>

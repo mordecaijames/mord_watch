@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="About Mord Watch – The story of Mordecai James Tabara, founder & CEO, and the mission behind Nigeria's most premium smartwatch brand."/>
+<meta property="og:title" content="About Mord Watch – Our Story"/>
+<meta property="og:description" content="Meet the visionary behind Mord Watch – Mordecai James Tabara, Kaduna-based entrepreneur building Nigeria's finest smartwatch brand."/>
+<title>About Us – Mord Watch</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1352C8;--blue-light:#3B72E8;--blue-glow:rgba(19,82,200,0.22);
+  --gold:#C8A84B;--gold-light:#E0C374;
+  --dark:#09090F;--dark2:#11131C;--dark3:#1A1D2B;
+  --text:#0A0B12;--text-inv:#F2F4FC;
+  --muted:#7A839E;--muted-light:#B0B8CE;
+  --bg:#FFFFFF;--bg-soft:#F4F6FB;--bg-softer:#ECEEF6;
+  --border:#DDE0EC;--border-dark:rgba(255,255,255,0.08);
+  --green:#25D366;
+  --radius:14px;--radius-lg:22px;
+  --shadow-sm:0 2px 14px rgba(0,0,0,0.06);
+  --shadow-md:0 8px 32px rgba(0,0,0,0.10);
+  --shadow-lg:0 24px 64px rgba(0,0,0,0.14);
+  --shadow-blue:0 8px 32px rgba(19,82,200,0.28);
+  --t:.26s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:inherit;border:none;outline:none;}
+ul{list-style:none;}
+input,textarea{font-family:inherit;outline:none;}
+
+.container{max-width:1200px;margin:0 auto;padding:0 60px;}
+.section-tag{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.section-tag::before{content:'';width:22px;height:2px;background:var(--blue);border-radius:2px;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:600;color:var(--dark);line-height:1.15;}
+.section-title em{font-style:italic;color:var(--blue);}
+.section-sub{font-size:.92rem;color:var(--muted);max-width:520px;line-height:1.75;margin-top:14px;}
+.text-center{text-align:center;}
+.text-center .section-tag{justify-content:center;}
+.text-center .section-tag::before{display:none;}
+.text-center .section-sub{margin-left:auto;margin-right:auto;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .65s,transform .65s;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-l{opacity:0;transform:translateX(-36px);transition:opacity .65s,transform .65s;}
+.reveal-l.visible{opacity:1;transform:none;}
+.reveal-r{opacity:0;transform:translateX(36px);transition:opacity .65s,transform .65s;}
+.reveal-r.visible{opacity:1;transform:none;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:50px;font-size:.88rem;font-weight:600;letter-spacing:.01em;transition:var(--t);cursor:pointer;border:none;}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:var(--shadow-blue);}
+.btn-primary:hover{background:var(--blue-light);transform:translateY(-2px);box-shadow:0 16px 44px rgba(19,82,200,0.42);}
+.btn-dark{background:var(--dark);color:#fff;}
+.btn-dark:hover{background:var(--dark3);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--dark);border:1.5px solid var(--border);}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px);}
+.btn-ghost{background:rgba(255,255,255,0.08);color:#fff;border:1px solid var(--border-dark);backdrop-filter:blur(10px);}
+.btn-ghost:hover{background:rgba(255,255,255,0.16);}
+.btn-wa{background:var(--green);color:#fff;}
+.btn-wa:hover{background:#1ebe5a;transform:translateY(-2px);}
+
+/* ═══ NAVBAR ═══ */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:18px 60px;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s,padding .3s;}
+#navbar.scrolled{border-color:var(--border);box-shadow:var(--shadow-sm);padding:12px 60px;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-mark{width:34px;height:34px;background:var(--dark);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nav-logo-mark svg{width:20px;height:20px;fill:#fff;}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--dark);letter-spacing:.02em;}
+.nav-logo-text span{color:var(--blue);}
+.nav-links{display:flex;align-items:center;gap:30px;}
+.nav-links a{font-size:.84rem;font-weight:500;color:var(--muted);transition:color .2s;position:relative;}
+.nav-links a:hover,.nav-links a.active{color:var(--dark);}
+.nav-links a.active::after{content:'';position:absolute;bottom:-5px;left:0;right:0;height:2px;background:var(--blue);border-radius:2px;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-wa-btn{display:flex;align-items:center;gap:6px;background:var(--green);color:#fff;padding:9px 18px;border-radius:50px;font-size:.78rem;font-weight:700;transition:var(--t);letter-spacing:.02em;}
+.nav-wa-btn:hover{background:#1ebe5a;transform:translateY(-1px);}
+.nav-wa-btn svg{width:14px;height:14px;fill:#fff;}
+.nav-shop-btn{background:var(--dark);color:#fff;padding:9px 20px;border-radius:50px;font-size:.82rem;font-weight:600;transition:var(--t);}
+.nav-shop-btn:hover{background:var(--blue);}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:6px;background:none;border:none;cursor:pointer;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--dark);border-radius:2px;transition:var(--t);}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mob-nav{display:none;position:fixed;inset:0;z-index:490;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.4,0,.2,1);}
+.mob-nav.open{transform:none;}
+.mob-nav a{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--dark);transition:color .2s;}
+.mob-nav a:hover{color:var(--blue);}
+.mob-nav .mob-btns{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:20px;}
+
+/* ═══ ABOUT HERO ═══ */
+#about-hero{padding:140px 0 80px;position:relative;overflow:hidden;background:var(--dark);}
+.ah-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:65px 65px;pointer-events:none;}
+.ah-blob{position:absolute;left:-100px;top:-50px;width:700px;height:700px;background:radial-gradient(circle at 40% 40%,rgba(19,82,200,0.18) 0%,transparent 62%);border-radius:50%;pointer-events:none;}
+.ah-blob2{position:absolute;right:-80px;bottom:-60px;width:500px;height:500px;background:radial-gradient(circle,rgba(200,168,75,0.07) 0%,transparent 60%);border-radius:50%;pointer-events:none;}
+.ah-inner{position:relative;z-index:2;text-align:center;}
+.ah-breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;color:rgba(255,255,255,0.35);margin-bottom:28px;opacity:0;animation:fadeUp .6s .1s forwards;}
+.ah-breadcrumb a{color:rgba(255,255,255,0.45);transition:color .2s;}
+.ah-breadcrumb a:hover{color:#fff;}
+.ah-breadcrumb .sep{color:rgba(255,255,255,0.2);}
+.ah-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(19,82,200,0.15);border:1px solid rgba(19,82,200,0.3);color:rgba(100,150,255,0.9);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:50px;margin-bottom:20px;opacity:0;animation:fadeUp .6s .2s forwards;}
+.ah-pill .dot{width:6px;height:6px;background:#5b8fff;border-radius:50%;animation:pulse 1.5s ease-in-out infinite;}
+.ah-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,5.2rem);font-weight:700;color:#fff;line-height:1.08;margin-bottom:24px;opacity:0;animation:fadeUp .6s .32s forwards;}
+.ah-h1 em{font-style:italic;color:rgba(100,150,255,0.9);}
+.ah-desc{font-size:1rem;color:rgba(255,255,255,0.48);max-width:560px;margin:0 auto 44px;line-height:1.78;opacity:0;animation:fadeUp .6s .44s forwards;}
+.ah-badges{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp .6s .56s forwards;}
+.ah-badge{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);padding:10px 18px;border-radius:50px;font-size:.78rem;color:rgba(255,255,255,0.55);}
+.ah-badge svg{width:14px;height:14px;stroke:rgba(100,150,255,0.7);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ah-badge strong{color:rgba(255,255,255,0.85);}
+
+/* ═══ STATS STRIP ═══ */
+#stats-strip{background:var(--bg-soft);border-bottom:1px solid var(--border);}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);}
+.si-item{padding:38px 24px;text-align:center;border-right:1px solid var(--border);}
+.si-item:last-child{border-right:none;}
+.si-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--dark);line-height:1;}
+.si-num span{color:var(--blue);}
+.si-lbl{font-size:.8rem;color:var(--muted);margin-top:5px;}
+
+/* ═══ MISSION ═══ */
+#mission{padding:120px 0;background:var(--bg);}
+.mission-inner{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;}
+.mission-vis{position:relative;}
+.mission-card{background:var(--dark);border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5;display:flex;align-items:flex-end;position:relative;}
+.mission-card-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,15,0) 30%,rgba(9,9,15,0.95) 100%);}
+.mission-card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;}
+.mission-card-content{position:relative;z-index:2;padding:36px;}
+.mission-card-content h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:10px;}
+.mission-card-content p{font-size:.83rem;color:rgba(255,255,255,0.45);line-height:1.65;}
+.mission-float{position:absolute;top:-22px;right:-22px;background:#fff;border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow-md);border:1px solid var(--border);}
+.mission-float .mf-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--blue);line-height:1;}
+.mission-float .mf-lbl{font-size:.7rem;color:var(--muted);margin-top:3px;}
+.mission-float2{position:absolute;bottom:-20px;left:-20px;background:var(--blue);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow-blue);}
+.mission-float2 p{font-size:.75rem;color:rgba(255,255,255,0.75);margin-bottom:4px;}
+.mission-float2 strong{font-size:.88rem;color:#fff;display:block;}
+.mission-txt .section-sub{margin-bottom:32px;}
+.mission-points{display:flex;flex-direction:column;gap:22px;margin-bottom:36px;}
+.mp{display:flex;align-items:flex-start;gap:14px;}
+.mp-check{width:22px;height:22px;border-radius:6px;background:rgba(19,82,200,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.mp-check svg{width:12px;height:12px;stroke:var(--blue);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;}
+.mp-txt{font-size:.88rem;color:var(--text);line-height:1.6;}
+.mp-txt strong{color:var(--dark);}
+
+/* ═══ CEO / FOUNDER ═══ */
+#founder{padding:120px 0;background:var(--dark);position:relative;overflow:hidden;}
+.founder-blob{position:absolute;right:-100px;top:-50px;width:650px;height:650px;background:radial-gradient(circle at 40% 40%,rgba(19,82,200,0.12) 0%,transparent 62%);border-radius:50%;pointer-events:none;}
+.founder-blob2{position:absolute;left:-80px;bottom:-60px;width:450px;height:450px;background:radial-gradient(circle,rgba(200,168,75,0.06) 0%,transparent 60%);border-radius:50%;pointer-events:none;}
+.founder-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:2;}
+.founder-txt .section-tag{color:rgba(100,150,255,0.85);}
+.founder-txt .section-tag::before{background:rgba(100,150,255,0.85);}
+.founder-txt .section-title{color:#fff;}
+.founder-txt .section-title em{color:rgba(100,150,255,0.9);}
+.founder-quote{margin:28px 0;padding:24px 28px;background:rgba(19,82,200,0.1);border-left:3px solid var(--blue);border-radius:0 var(--radius) var(--radius) 0;}
+.founder-quote blockquote{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:#fff;line-height:1.65;}
+.founder-quote cite{display:block;margin-top:12px;font-size:.76rem;color:rgba(255,255,255,0.4);font-style:normal;}
+.founder-bio{font-size:.88rem;color:rgba(255,255,255,0.5);line-height:1.78;margin-bottom:32px;}
+.founder-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;}
+.f-tag{font-size:.74rem;font-weight:600;color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);padding:5px 13px;border-radius:50px;}
+.founder-acts{display:flex;gap:12px;flex-wrap:wrap;}
+.founder-vis{position:relative;display:flex;align-items:center;justify-content:center;}
+.founder-card{position:relative;width:100%;}
+.founder-img-wrap{border-radius:var(--radius-lg);overflow:hidden;position:relative;}
+.founder-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(19,82,200,0.15) 0%,transparent 60%);}
+.founder-img-placeholder{width:100%;aspect-ratio:4/5;background:linear-gradient(135deg,var(--dark3) 0%,rgba(19,82,200,0.25) 50%,var(--dark3) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative;}
+.founder-monogram{width:110px;height:110px;border-radius:50%;background:rgba(19,82,200,0.2);border:2px solid rgba(19,82,200,0.4);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;color:rgba(100,150,255,0.9);}
+.founder-name-card{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#fff;text-align:center;}
+.founder-title-card{font-size:.78rem;color:rgba(255,255,255,0.4);text-align:center;}
+.founder-badge-card{margin-top:8px;display:flex;align-items:center;gap:6px;background:rgba(19,82,200,0.2);border:1px solid rgba(19,82,200,0.3);padding:6px 14px;border-radius:50px;font-size:.7rem;color:rgba(100,150,255,0.85);font-weight:600;}
+.f-card-pill{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:#fff;border-radius:var(--radius);padding:14px 20px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;white-space:nowrap;}
+.f-card-pill .fp-ic{width:36px;height:36px;border-radius:50%;background:rgba(19,82,200,0.1);display:flex;align-items:center;justify-content:center;}
+.f-card-pill .fp-ic svg{width:17px;height:17px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;}
+.f-card-pill .fp-txt{font-size:.8rem;font-weight:600;color:var(--dark);}
+.f-card-pill .fp-sub{font-size:.7rem;color:var(--muted);}
+.f-side-pill{position:absolute;top:28px;right:-22px;background:var(--blue);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow-blue);}
+.f-side-pill .sp-num{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:#fff;line-height:1;}
+.f-side-pill .sp-lbl{font-size:.68rem;color:rgba(255,255,255,0.6);margin-top:3px;}
+
+/* ═══ VALUES ═══ */
+#values{padding:120px 0;background:var(--bg-soft);}
+.values-hdr{text-align:center;margin-bottom:64px;}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.val-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px 32px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:var(--t);}
+.val-card::before{content:'';position:absolute;inset:0;border-radius:var(--radius-lg);border:2px solid var(--blue);opacity:0;transition:var(--t);}
+.val-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);}
+.val-card:hover::before{opacity:1;}
+.val-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:var(--bg-softer);line-height:1;position:absolute;top:20px;right:24px;transition:color .3s;}
+.val-card:hover .val-num{color:rgba(19,82,200,0.06);}
+.val-ic{width:52px;height:52px;border-radius:14px;background:rgba(19,82,200,0.08);display:flex;align-items:center;justify-content:center;color:var(--blue);transition:var(--t);}
+.val-card:hover .val-ic{background:var(--blue);color:#fff;}
+.val-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.val-ttl{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--dark);}
+.val-dsc{font-size:.84rem;color:var(--muted);line-height:1.7;}
+
+/* ═══ TIMELINE ═══ */
+#timeline{padding:120px 0;background:var(--bg);}
+.timeline-hdr{text-align:center;margin-bottom:70px;}
+
+/* ── Desktop: centred zigzag ── */
+.tl-track{
+  position:relative;
+  max-width:860px;
+  margin:0 auto;
+}
+/* vertical spine */
+.tl-line{
+  position:absolute;
+  left:50%;top:0;bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom,var(--blue),rgba(19,82,200,0.08));
+  transform:translateX(-50%);
+  z-index:0;
+}
+/* each row */
+.tl-item{
+  display:grid;
+  grid-template-columns:1fr 72px 1fr;
+  align-items:start;
+  margin-bottom:44px;
+  position:relative;
+}
+/* content box sits in col 1 (left items) */
+.tl-item.tl-left  .tl-content{grid-column:1;text-align:right;}
+.tl-item.tl-left  .tl-mid    {grid-column:2;}
+.tl-item.tl-left  .tl-spacer {grid-column:3;}
+/* content box sits in col 3 (right items) */
+.tl-item.tl-right .tl-spacer {grid-column:1;}
+.tl-item.tl-right .tl-mid    {grid-column:2;}
+.tl-item.tl-right .tl-content{grid-column:3;}
+/* shared card */
+.tl-content{
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px 26px;
+  transition:var(--t);
+}
+.tl-item:hover .tl-content{
+  box-shadow:var(--shadow-md);
+  border-color:rgba(19,82,200,0.28);
+}
+/* dot column */
+.tl-mid{
+  display:flex;
+  justify-content:center;
+  padding-top:20px;
+  position:relative;
+  z-index:2;
+}
+.tl-dot{
+  width:16px;height:16px;
+  border-radius:50%;
+  background:var(--blue);
+  border:3px solid #fff;
+  box-shadow:var(--shadow-blue);
+  flex-shrink:0;
+}
+.tl-spacer{min-height:1px;}
+.tl-year{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--blue);margin-bottom:5px;}
+.tl-ttl{font-size:.9rem;font-weight:600;color:var(--dark);margin-bottom:6px;}
+.tl-dsc{font-size:.8rem;color:var(--muted);line-height:1.65;}
+
+/* ── Tablet / Mobile: single left-hand spine ── */
+@media(max-width:720px){
+  .tl-track{
+    max-width:100%;
+    padding-left:44px; /* room for spine + dot */
+  }
+  .tl-line{
+    left:16px;
+    transform:none;
+  }
+  /* Every item becomes a single-column block */
+  .tl-item,
+  .tl-item.tl-left,
+  .tl-item.tl-right{
+    display:block;
+    padding-left:0;
+    margin-bottom:32px;
+    position:relative;
+  }
+  /* Hide the empty spacer cells */
+  .tl-spacer{display:none;}
+  /* Dot: position absolutely on the left spine */
+  .tl-mid{
+    position:absolute;
+    left:-36px;
+    top:18px;
+    padding-top:0;
+    display:flex;
+    justify-content:center;
+    width:24px;
+  }
+  .tl-dot{
+    width:14px;height:14px;
+    border-width:2.5px;
+  }
+  /* Card: full width, always left-aligned text */
+  .tl-item.tl-left  .tl-content,
+  .tl-item.tl-right .tl-content{
+    text-align:left;
+    padding:20px 18px;
+    width:100%;
+  }
+}
+
+/* ═══ TEAM / CULTURE ═══ */
+#culture{padding:120px 0;background:var(--dark);position:relative;overflow:hidden;}
+.culture-blob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(19,82,200,0.08) 0%,transparent 65%);pointer-events:none;}
+.culture-inner{position:relative;z-index:2;}
+.culture-hdr{text-align:center;margin-bottom:60px;}
+.culture-hdr .section-tag{color:rgba(100,150,255,0.85);}
+.culture-hdr .section-tag::before{background:rgba(100,150,255,0.85);}
+.culture-hdr .section-title{color:#fff;}
+.culture-hdr .section-sub{color:rgba(255,255,255,0.44);margin:0 auto;}
+.culture-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.cult-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-lg);padding:28px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;transition:var(--t);}
+.cult-card:hover{background:rgba(19,82,200,0.12);border-color:rgba(19,82,200,0.3);transform:translateY(-6px);}
+.cult-av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:4px;}
+.cult-name{font-size:.9rem;font-weight:600;color:#fff;}
+.cult-role{font-size:.75rem;color:rgba(255,255,255,0.4);}
+.cult-loc{display:flex;align-items:center;gap:4px;font-size:.7rem;color:rgba(255,255,255,0.3);}
+.cult-loc svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;}
+
+/* ═══ CTA ═══ */
+#about-cta{padding:100px 0;background:linear-gradient(135deg,var(--dark2) 0%,var(--dark3) 100%);position:relative;overflow:hidden;}
+.acta-blob{position:absolute;right:-80px;top:-60px;width:500px;height:500px;background:radial-gradient(circle,rgba(19,82,200,0.18) 0%,transparent 60%);pointer-events:none;}
+.acta-inner{text-align:center;position:relative;z-index:2;}
+.acta-inner h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:#fff;margin-bottom:16px;line-height:1.15;}
+.acta-inner h2 em{color:rgba(100,150,255,0.9);font-style:italic;}
+.acta-inner p{font-size:.93rem;color:rgba(255,255,255,0.45);max-width:480px;margin:0 auto 36px;line-height:1.75;}
+.acta-acts{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--dark2);padding:70px 0 0;border-top:1px solid var(--border-dark);}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.6fr;gap:56px;padding-bottom:48px;border-bottom:1px solid var(--border-dark);margin-bottom:26px;}
+.f-logo-wrap{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.f-logo-mark{width:28px;height:28px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;}
+.f-logo-mark svg{width:15px;height:15px;fill:#fff;}
+.f-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#fff;}
+.f-desc{font-size:.82rem;color:rgba(255,255,255,0.38);line-height:1.72;max-width:275px;margin-bottom:22px;}
+.f-socs{display:flex;gap:10px;}
+.f-soc{width:35px;height:35px;border-radius:50%;border:1px solid var(--border-dark);display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.f-soc:hover{background:var(--blue);border-color:var(--blue);}
+.f-soc svg{width:14px;height:14px;stroke:rgba(255,255,255,0.38);fill:none;stroke-width:1.8;transition:stroke .2s;}
+.f-soc:hover svg{stroke:#fff;}
+.f-col-ttl{font-size:.83rem;font-weight:700;color:#fff;margin-bottom:18px;letter-spacing:.04em;}
+.f-links{display:flex;flex-direction:column;gap:11px;}
+.f-links a{font-size:.8rem;color:rgba(255,255,255,0.38);transition:color .2s;}
+.f-links a:hover{color:#fff;}
+.nl-form{display:flex;flex-direction:column;gap:10px;}
+.nl-in{background:rgba(255,255,255,0.05);border:1px solid var(--border-dark);border-radius:50px;padding:11px 16px;font-size:.8rem;color:#fff;transition:border-color .2s;}
+.nl-in::placeholder{color:rgba(255,255,255,0.28);}
+.nl-in:focus{border-color:var(--blue);}
+.nl-btn{background:var(--blue);color:#fff;border-radius:50px;padding:11px 20px;font-size:.82rem;font-weight:600;border:none;cursor:pointer;transition:var(--t);}
+.nl-btn:hover{background:var(--blue-light);}
+.foot-btm{padding:20px 0;display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:rgba(255,255,255,0.28);flex-wrap:wrap;gap:10px;}
+.foot-btm a{color:rgba(255,255,255,0.38);transition:color .2s;}
+.foot-btm a:hover{color:#fff;}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:28px;right:26px;z-index:400;width:54px;height:54px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.42);transition:var(--t);animation:bounce 3s ease-in-out infinite;}
+.wa-float:hover{transform:scale(1.12);animation:none;}
+.wa-float svg{width:26px;height:26px;fill:#fff;}
+
+/* KEYFRAMES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.35);opacity:.5;}}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.container{padding:0 36px;}#navbar,#navbar.scrolled{padding:14px 36px;}}
+@media(max-width:900px){
+  .nav-links,.nav-wa-btn{display:none;}.hamburger{display:flex;}.mob-nav{display:flex;}
+  .mission-inner{grid-template-columns:1fr;}.mission-vis{display:none;}
+  .founder-inner{grid-template-columns:1fr;}.founder-vis{margin-top:0;order:-1;}
+  .founder-img-placeholder{aspect-ratio:3/2;}
+  .f-side-pill{top:auto;bottom:-18px;right:20px;}
+  .values-grid{grid-template-columns:1fr 1fr;}
+
+  .culture-grid{grid-template-columns:1fr 1fr;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .si-item{border-right:none;border-bottom:1px solid var(--border);}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:600px){
+  .container{padding:0 20px;}#navbar,#navbar.scrolled{padding:14px 20px;}
+  .values-grid{grid-template-columns:1fr;}
+  .culture-grid{grid-template-columns:1fr 1fr;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .ah-badges{flex-direction:column;align-items:center;}
+}
+@media(max-width:420px){
+  .acta-acts{flex-direction:column;}
+  .acta-acts .btn{width:100%;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <a href="xtra-watch-v2.html" onclick="closeMob()">Home</a>
+  <a href="xtra-watch-v2.html#features" onclick="closeMob()">Features</a>
+  <a href="xtra-watch-v2.html#collections" onclick="closeMob()">Collections</a>
+  <a href="product.html" onclick="closeMob()">Shop</a>
+  <a href="xtra-watch-v2.html#faq" onclick="closeMob()">FAQ</a>
+  <div class="mob-btns">
+    <a href="https://wa.me/2348000000000?text=Hello%21%20I'm%20interested%20in%20Mord%20Watch!" target="_blank" class="btn btn-wa" style="width:220px;justify-content:center;">
+      <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:#fff;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="xtra-watch-v2.html" class="nav-logo">
+    <div class="nav-logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 5.5 6 12s2.5 10 6 10 6-3.5 6-10S15.5 2 12 2zm0 16a6 6 0 110-12 6 6 0 010 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+    <div class="nav-logo-text">Mord <span>Watch</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="xtra-watch-v2.html">Home</a></li>
+    <li><a href="xtra-watch-v2.html#features">Features</a></li>
+    <li><a href="xtra-watch-v2.html#collections">Collections</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="product.html">Shop</a></li>
+    <li><a href="xtra-watch-v2.html#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://wa.me/2348000000000?text=Hello%21%20I%27m%20interested%20in%20Mord%20Watch!" target="_blank" class="nav-wa-btn">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a href="product.html" class="nav-shop-btn">Shop Now</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ═══ ABOUT HERO ═══ -->
+<section id="about-hero">
+  <div class="ah-grid"></div>
+  <div class="ah-blob"></div>
+  <div class="ah-blob2"></div>
+  <div class="container ah-inner">
+    <div class="ah-breadcrumb">
+      <a href="xtra-watch-v2.html">Home</a>
+      <span class="sep">/</span>
+      <span style="color:rgba(255,255,255,0.6);">About Us</span>
+    </div>
+    <div class="ah-pill"><span class="dot"></span>Our Story</div>
+    <h1 class="ah-h1">Built in <em>Kaduna,</em><br>Made for the <em>World</em></h1>
+    <p class="ah-desc">Mord Watch is more than a timepiece — it's a statement of ambition from the heart of Northern Nigeria. Founded by Mordecai James Tabara, we are redefining what African technology brands can achieve on a global stage.</p>
+    <div class="ah-badges">
+      <div class="ah-badge">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <strong>Kaduna, Nigeria</strong>
+      </div>
+      <div class="ah-badge">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <strong>Founded 2026</strong>
+      </div>
+      <div class="ah-badge">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        <strong>50+ Countries Shipped</strong>
+      </div>
+      <div class="ah-badge">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <strong>2,400+ Happy Customers</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS STRIP ═══ -->
+<div id="stats-strip">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="si-item reveal"><div class="si-num">2<span>,400+</span></div><div class="si-lbl">Happy Customers Worldwide</div></div>
+      <div class="si-item reveal" style="transition-delay:.1s"><div class="si-num">18<span>+</span></div><div class="si-lbl">Premium Watch Models</div></div>
+      <div class="si-item reveal" style="transition-delay:.2s"><div class="si-num">98<span>%</span></div><div class="si-lbl">Customer Satisfaction Rate</div></div>
+      <div class="si-item reveal" style="transition-delay:.3s"><div class="si-num">50<span>+</span></div><div class="si-lbl">Countries We Ship To</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MISSION ═══ -->
+<section id="mission">
+  <div class="container">
+    <div class="mission-inner">
+      <div class="mission-vis reveal-l">
+        <div class="mission-float">
+          <div class="mf-num">2026</div>
+          <div class="mf-lbl">Year Founded</div>
+        </div>
+        <div class="mission-card">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--dark3) 0%,rgba(19,82,200,0.3) 50%,var(--dark) 100%);"></div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.08;">
+            <svg viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="80" fill="none" stroke="white" stroke-width="2"/><circle cx="100" cy="100" r="55" fill="none" stroke="white" stroke-width="1.5"/><circle cx="100" cy="100" r="30" fill="none" stroke="white" stroke-width="1"/><circle cx="100" cy="100" r="10" fill="white"/><line x1="100" y1="20" x2="100" y2="100" stroke="white" stroke-width="2"/><line x1="100" y1="100" x2="150" y2="130" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div class="mission-card-bg"></div>
+          <div class="mission-card-content">
+            <h3>Engineering Excellence, <em style="font-style:italic;color:rgba(100,150,255,0.85);">Nigerian Pride</em></h3>
+            <p>Every Mord Watch is a testament to what's possible when ambition meets craftsmanship.</p>
+          </div>
+        </div>
+        <div class="mission-float2">
+          <p>Our mission</p>
+          <strong>Make the World Wear Better</strong>
+        </div>
+      </div>
+      <div class="mission-txt reveal-r">
+        <p class="section-tag">Our Mission</p>
+        <h2 class="section-title">Why we built <em>Mord Watch</em></h2>
+        <p class="section-sub">We started with a single conviction: premium smartwatch technology shouldn't require premium location. Nigeria deserves world-class wearables — and the world deserves to wear products built with African ingenuity.</p>
+        <div class="mission-points">
+          <div class="mp"><div class="mp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="mp-txt"><strong>Accessible luxury</strong> — premium materials and sensors at a price point that makes sense for every achiever.</div></div>
+          <div class="mp"><div class="mp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="mp-txt"><strong>Honest technology</strong> — every spec we list is tested, every promise we make is kept.</div></div>
+          <div class="mp"><div class="mp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="mp-txt"><strong>Customer-first culture</strong> — from WhatsApp ordering to 30-day returns, we build trust in every interaction.</div></div>
+          <div class="mp"><div class="mp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="mp-txt"><strong>African excellence on the global stage</strong> — proving that world-class can come from Kaduna.</div></div>
+        </div>
+        <a href="product.html" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Shop Our Watches
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOUNDER / CEO ═══ -->
+<section id="founder">
+  <div class="founder-blob"></div>
+  <div class="founder-blob2"></div>
+  <div class="container">
+    <div class="founder-inner">
+      <div class="founder-txt reveal-l">
+        <p class="section-tag">The Founder & CEO</p>
+        <h2 class="section-title">Meet <em>Mordecai</em><br>James Tabara</h2>
+        <div class="founder-quote">
+          <blockquote>"I didn't just want to sell watches. I wanted to build something that makes every Nigerian who wears it feel like they belong at the top table of the world."</blockquote>
+          <cite>— Mordecai James Tabara, Founder & CEO, Mord Watch</cite>
+        </div>
+        <p class="founder-bio">Born and raised in Kaduna, Mordecai James Tabara is an entrepreneur with a passion for technology, design, and making premium products accessible to the African market. With a clear vision and relentless drive, he founded Mord Watch in 2026 — building it from the ground up in Northern Nigeria's commercial capital.</p>
+        <p class="founder-bio" style="margin-top:-10px;">Mordecai believes that excellence has no postal code. Under his leadership, Mord Watch has grown into a globally shipping brand trusted by over 2,400 customers across 50+ countries — all within its founding year.</p>
+        <div class="founder-tags">
+          <span class="f-tag">Entrepreneur</span>
+          <span class="f-tag">Tech Visionary</span>
+          <span class="f-tag">Kaduna, Nigeria</span>
+          <span class="f-tag">Founder & CEO</span>
+          <span class="f-tag">2026</span>
+        </div>
+        <div class="founder-acts">
+          <a href="https://wa.me/2348000000000?text=Hello%21%20I'd%20love%20to%20connect%20with%20Mordecai%20about%20Mord%20Watch." target="_blank" class="btn btn-wa">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#fff;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Get in Touch
+          </a>
+          <a href="product.html" class="btn btn-ghost">View Our Watches</a>
+        </div>
+      </div>
+      <div class="founder-vis reveal-r">
+        <div class="founder-card">
+          <div class="f-side-pill">
+            <div class="sp-num">CEO</div>
+            <div class="sp-lbl">& Founder</div>
+          </div>
+          <div class="founder-img-wrap">
+            <div class="founder-img-placeholder">
+              <div class="founder-monogram">MJT</div>
+              <div class="founder-name-card">Mordecai James Tabara</div>
+              <div class="founder-title-card">Founder & Chief Executive Officer</div>
+              <div class="founder-badge-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:12px;height:12px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Kaduna, Nigeria
+              </div>
+            </div>
+          </div>
+          <div class="f-card-pill">
+            <div class="fp-ic">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+            </div>
+            <div>
+              <div class="fp-txt">Mordecai James Tabara</div>
+              <div class="fp-sub">Founder & CEO · Mord Watch</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VALUES ═══ -->
+<section id="values">
+  <div class="container">
+    <div class="values-hdr reveal">
+      <p class="section-tag">What We Stand For</p>
+      <h2 class="section-title">Our Core <em>Values</em></h2>
+      <p class="section-sub">The principles that guide every decision at Mord Watch — from product design to customer support.</p>
+    </div>
+    <div class="values-grid">
+      <div class="val-card reveal">
+        <div class="val-num">01</div>
+        <div class="val-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 class="val-ttl">Uncompromising Quality</h3>
+        <p class="val-dsc">Every Mord Watch passes rigorous quality checks before it leaves our hands. MIL-STD-810H certified builds, sapphire glass, and military-grade components — we never cut corners.</p>
+      </div>
+      <div class="val-card reveal" style="transition-delay:.1s">
+        <div class="val-num">02</div>
+        <div class="val-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+        <h3 class="val-ttl">Customer Obsession</h3>
+        <p class="val-dsc">We designed our entire ordering experience — live chat, WhatsApp ordering, fast shipping, and easy returns — because our customers' time and trust are our most valuable currency.</p>
+      </div>
+      <div class="val-card reveal" style="transition-delay:.2s">
+        <div class="val-num">03</div>
+        <div class="val-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <h3 class="val-ttl">Global Vision</h3>
+        <p class="val-dsc">We ship to 50+ countries because great products deserve global audiences. Our roots are in Kaduna, but our ambition belongs to the entire world.</p>
+      </div>
+      <div class="val-card reveal" style="transition-delay:.05s">
+        <div class="val-num">04</div>
+        <div class="val-ic"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3 class="val-ttl">Innovation First</h3>
+        <p class="val-dsc">We embrace cutting-edge health sensors, AMOLED displays, and AI-driven analytics — not as buzzwords, but as genuine tools that make your daily life measurably better.</p>
+      </div>
+      <div class="val-card reveal" style="transition-delay:.15s">
+        <div class="val-num">05</div>
+        <div class="val-ic"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <h3 class="val-ttl">Affordable Excellence</h3>
+        <p class="val-dsc">Premium doesn't have to mean unaffordable. We believe every ambitious professional deserves access to best-in-class technology regardless of their budget.</p>
+      </div>
+      <div class="val-card reveal" style="transition-delay:.25s">
+        <div class="val-num">06</div>
+        <div class="val-ic"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <h3 class="val-ttl">Made with Passion</h3>
+        <p class="val-dsc">Mord Watch was born from genuine love for technology and design. That passion infuses every product, every support conversation, and every package we send into the world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TIMELINE ═══ -->
+<section id="timeline">
+  <div class="container">
+    <div class="timeline-hdr reveal">
+      <p class="section-tag">Our Journey</p>
+      <h2 class="section-title">From <em>vision</em> to reality</h2>
+      <p class="section-sub">The story of how Mord Watch was built — one bold decision at a time.</p>
+    </div>
+    <div class="tl-track">
+      <div class="tl-line"></div>
+
+      <div class="tl-item tl-left reveal">
+        <div class="tl-content">
+          <div class="tl-year">Early 2026</div>
+          <div class="tl-ttl">The Idea is Born</div>
+          <div class="tl-dsc">Mordecai James Tabara, based in Kaduna, identifies a gap: Nigerian consumers want premium smartwatches but lack access to quality products at fair prices. The Mord Watch concept is born.</div>
+        </div>
+        <div class="tl-mid"><div class="tl-dot"></div></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item tl-right reveal" style="transition-delay:.1s">
+        <div class="tl-spacer"></div>
+        <div class="tl-mid"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-year">Mid 2026</div>
+          <div class="tl-ttl">Brand &amp; Product Development</div>
+          <div class="tl-dsc">The Mord Watch identity is crafted. The first collection — Pro Max, Classic, and Sport — is curated and tested to meet the brand's exacting standards.</div>
+        </div>
+      </div>
+
+      <div class="tl-item tl-left reveal" style="transition-delay:.2s">
+        <div class="tl-content">
+          <div class="tl-year">2026 Launch</div>
+          <div class="tl-ttl">Official Launch &amp; First Sales</div>
+          <div class="tl-dsc">Mord Watch goes live with a premium website and WhatsApp ordering system. First customers from Lagos, Abuja, and Port Harcourt place orders. The response exceeds every expectation.</div>
+        </div>
+        <div class="tl-mid"><div class="tl-dot"></div></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item tl-right reveal" style="transition-delay:.3s">
+        <div class="tl-spacer"></div>
+        <div class="tl-mid"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-year">2026 Growth</div>
+          <div class="tl-ttl">2,400+ Customers &amp; Global Shipping</div>
+          <div class="tl-dsc">Mord Watch expands to ship to 50+ countries. The brand earns a 98% satisfaction rate and is recognised as one of Nigeria's most exciting new technology brands.</div>
+        </div>
+      </div>
+
+      <div class="tl-item tl-left reveal" style="transition-delay:.4s">
+        <div class="tl-content">
+          <div class="tl-year">Future</div>
+          <div class="tl-ttl">The Journey Continues</div>
+          <div class="tl-dsc">New models in development. New markets opening. The mission remains the same: to make the world wear better, one extraordinary watch at a time.</div>
+        </div>
+        <div class="tl-mid"><div class="tl-dot" style="background:var(--gold);box-shadow:0 4px 16px rgba(200,168,75,0.4);"></div></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CULTURE / TEAM ═══ -->
+<section id="culture">
+  <div class="culture-blob"></div>
+  <div class="container culture-inner">
+    <div class="culture-hdr reveal">
+      <p class="section-tag">The People Behind Mord</p>
+      <h2 class="section-title">A team that <em>believes</em></h2>
+      <p class="section-sub">Powered by passionate people across Nigeria who believe in the Mord Watch mission — from Kaduna headquarters to our customer champions everywhere.</p>
+    </div>
+    <div class="culture-grid">
+      <div class="cult-card reveal">
+        <div class="cult-av" style="background:linear-gradient(135deg,#1352C8,#3B72E8);">MJT</div>
+        <div class="cult-name">Mordecai J. Tabara</div>
+        <div class="cult-role">Founder & CEO</div>
+        <div class="cult-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Kaduna</div>
+      </div>
+      <div class="cult-card reveal" style="transition-delay:.1s">
+        <div class="cult-av" style="background:linear-gradient(135deg,#C8A84B,#E0C374);">ST</div>
+        <div class="cult-name">Sales Team</div>
+        <div class="cult-role">Customer Success</div>
+        <div class="cult-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Lagos</div>
+      </div>
+      <div class="cult-card reveal" style="transition-delay:.2s">
+        <div class="cult-av" style="background:linear-gradient(135deg,#25D366,#1ebe5a);">LT</div>
+        <div class="cult-name">Logistics Team</div>
+        <div class="cult-role">Shipping & Fulfilment</div>
+        <div class="cult-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Abuja</div>
+      </div>
+      <div class="cult-card reveal" style="transition-delay:.3s">
+        <div class="cult-av" style="background:linear-gradient(135deg,#ef4444,#f87171);">CS</div>
+        <div class="cult-name">Customer Support</div>
+        <div class="cult-role">WhatsApp Support</div>
+        <div class="cult-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Nationwide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT CTA ═══ -->
+<section id="about-cta">
+  <div class="acta-blob"></div>
+  <div class="container acta-inner reveal">
+    <h2>Ready to wear <em>extraordinary?</em></h2>
+    <p>Join 2,400+ satisfied customers across 50+ countries. Order your Mord Watch today and experience what it means to demand more.</p>
+    <div class="acta-acts">
+      <a href="product.html" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Browse All Watches
+      </a>
+      <a href="https://wa.me/2348000000000?text=Hello%21%20I%27d%20like%20to%20order%20a%20Mord%20Watch." target="_blank" class="btn btn-ghost">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#fff;flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="f-logo-wrap"><div class="f-logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 5.5 6 12s2.5 10 6 10 6-3.5 6-10S15.5 2 12 2zm0 16a6 6 0 110-12 6 6 0 010 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="f-logo-name">Mord Watch</div></div>
+        <p class="f-desc">A premium smartwatch brand crafted for those who refuse to compromise on performance, style, or health. Modern smartwatches for modern achievers.</p>
+        <div class="f-socs">
+          <a class="f-soc" href="#"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke-width="2"/></svg></a>
+          <a class="f-soc" href="#"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a class="f-soc" href="#"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a class="f-soc" href="https://wa.me/2348000000000" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div><h4 class="f-col-ttl">Pages</h4><ul class="f-links"><li><a href="index.html">Home</a></li><li><a href="product.html">Shop</a></li><li><a href="about.html">About Us</a></li><li><a href="index.html#features">Features</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+      <div><h4 class="f-col-ttl">Support</h4><ul class="f-links"><li><a href="https://wa.me/2348000000000" target="_blank">Contact Us</a></li><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Return Policy</a></li><li><a href="#">Track Order</a></li></ul></div>
+      <div><h4 class="f-col-ttl">Stay in Touch</h4><p style="font-size:.8rem;color:rgba(255,255,255,0.32);margin-bottom:14px;line-height:1.7;">Subscribe for exclusive deals, new arrivals, and watch care tips.</p><div class="nl-form"><input class="nl-in" type="email" placeholder="Your email address…"/><button class="nl-btn">Subscribe</button></div><p style="font-size:.72rem;color:rgba(255,255,255,0.22);margin-top:10px;">No spam. Unsubscribe anytime.</p></div>
+    </div>
+    <div class="foot-btm"><span>Mord Watch © 2026 All Rights Reserved.</span><span>Crafted for extraordinary people &nbsp;·&nbsp; <a href="#">Great Man Mordecai</a></span></div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/2348000000000?text=Hello%21%20I%27m%20interested%20in%20Mord%20Watch!" target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// MOBILE NAV
+function toggleMob(){const h=document.getElementById('hamburger'),m=document.getElementById('mobNav');h.classList.toggle('open');m.classList.toggle('open');document.body.style.overflow=m.classList.contains('open')?'hidden':'';}
+function closeMob(){document.getElementById('hamburger').classList.remove('open');document.getElementById('mobNav').classList.remove('open');document.body.style.overflow='';}
+
+// NAVBAR SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>30);
+});
+
+// REVEAL ON SCROLL
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
